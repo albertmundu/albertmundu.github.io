@@ -3,6 +3,25 @@
 
 @string{aps = {American Physical Society,}}
 
+@article{mundu2026mlvcap,
+  selected = {true},
+  abbr={TCSVT, IEEE},
+  bibtex_show={true},
+  title={MLVCap: Multi-Level Visual Feature Fusion for Image Captioning},
+  author={Mundu, Albert and Singh, Satish Kumar and Dubey, Shiv Ram},
+  journal={IEEE Transactions on Circuits and Systems for Video Technology},
+  year={2026},
+  publisher={IEEE},
+  issn={1558-2205},
+  doi={10.1109/TCSVT.2026.3758601},
+  url={https://doi.org/10.1109/TCSVT.2026.3758601},
+  html={https://ieeexplore.ieee.org/document/11816697},
+  preview={mlvcap.png},
+  abstract={Most Vision Language Models (VLMs) rely on features from the final layer of Vision Transformers (ViTs), which capture the global semantics of the input image but can lose the fine-grained spatial details that spatially grounded caption generation depends on. Existing works recover these details with external detectors or extra visual encoders, which adds substantial computational cost. To address this, we introduce Multi-Level Visual Feature Fusion for Image Captioning (MLVCap), a streamlined architecture that mines the internal feature hierarchy of a single frozen ViT, without detectors or additional encoders. We propose three feature fusion strategies, Cascading, Concatenated Cascading and Hierarchical Fusion, in which deep-layer features query shallower layers through gated cross-attention. A capacity-matched control for each strategy, which reads only the deepest layer, shows that refining the deep features accounts for about 80% of each strategy’s gain on MS COCO, while the shallow layers add a smaller, consistently positive gain. For the reinforcement learning (RL) stage, we apply Group Sequence Policy Optimization (GSPO) to image captioning in place of Self-Critical Sequence Training (SCST); under matched conditions, it scores higher than SCST for every variant. Extensive experiments on Flickr8k, Flickr30k and MS COCO show that every fusion variant improves over the single-layer baseline. On MS COCO, MLVCap is competitive with the state of the art and surpasses PMA-Net and GRIT with a frozen single backbone, while its fusion adds only 4–5% inference latency. On the NoCaps zero-shot benchmark, it achieves the best out-of-domain and overall CIDEr among the compared methods.},
+  google_scholar_id={Se3iqnhoufwC},
+}
+
+
 @inproceedings{upcon25_threatnet,
   selected = {true},
   abbr={UPCON},
