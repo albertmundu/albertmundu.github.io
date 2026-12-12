@@ -13,3 +13,5 @@ vendor
 .idea
 CLAUDE.md
 .claude/
+.vscode/
+.devcontainer/
