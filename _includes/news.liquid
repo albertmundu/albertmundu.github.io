@@ -1,6 +1,13 @@
 <div class="news">
   {% if site.news != blank %}
     {% assign news_size = site.news | size %}
+    {% assign news = site.news | reverse %}
+    {% if include.limit and page.announcements.limit %}
+      {% assign news_limit = page.announcements.limit %}
+    {% else %}
+      {% assign news_limit = news_size %}
+    {% endif %}
+    {% assign news_hidden = news_size | minus: news_limit %}
     <div
       class="table-responsive"
       {% if include.limit and page.announcements.scrollable and news_size > 3 %}
@@ -8,14 +15,12 @@
       {% endif %}
     >
       <table class="table table-sm table-borderless">
-        {% assign news = site.news | reverse %}
-        {% if include.limit and page.announcements.limit %}
-          {% assign news_limit = page.announcements.limit %}
-        {% else %}
-          {% assign news_limit = news_size %}
-        {% endif %}
-        {% for item in news limit: news_limit %}
-          <tr>
+        {% for item in news %}
+          <tr
+            {% if forloop.index > news_limit %}
+              class="news-extra" style="display: none"
+            {% endif %}
+          >
             <th scope="row" style="width: 20%">{{ item.date | date: '%b %d, %Y' }}</th>
             <td>
               {% if item.inline %}
@@ -28,6 +33,27 @@
         {% endfor %}
       </table>
     </div>
+    {% if news_hidden > 0 %}
+      <button
+        type="button"
+        class="news-toggle btn btn-sm z-depth-0"
+        aria-expanded="false"
+        onclick="toggleNews(this)"
+      >
+        see more
+      </button>
+      <script>
+        function toggleNews(btn) {
+          var expanded = btn.getAttribute("aria-expanded") === "true";
+          var rows = document.querySelectorAll("tr.news-extra");
+          for (var i = 0; i < rows.length; i++) {
+            rows[i].style.display = expanded ? "none" : "";
+          }
+          btn.setAttribute("aria-expanded", expanded ? "false" : "true");
+          btn.textContent = expanded ? "see more" : "see less";
+        }
+      </script>
+    {% endif %}
   {% else %}
     <p>No news so far...</p>
   {% endif %}
